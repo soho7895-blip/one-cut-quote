@@ -1,0 +1,27 @@
+ONE CUT QUOTE  |  QUICK START
+Version 1.0
+
+1. Extract this ZIP to a folder. Do not open index.html while it is still inside the ZIP.
+2. Open index.html in a desktop browser with JavaScript enabled.
+3. Replace the example's video count, per-video rate and rush percentage. Choose a currency before entering your rates. Switching currencies changes the currency label and symbol; it never converts amounts.
+4. Add any one-time costs and, if appropriate, enter a tax rate. A blank tax rate means no tax is added. If you want names or a quote reference on the printout, open Client-facing details.
+5. Click Print / Save as PDF. Select your printer or your browser's Save as PDF option. If the browser adds a file path or page address, turn off Headers and footers in the print settings. Save a copy before closing if you need a record.
+
+CHECK THE EXAMPLE
+8 videos × $50.00  = $400.00
+25% rush on editing = $100.00
+Example total       = $500.00 USD before optional fixed costs and tax.
+At 8.25% tax and no extras: $541.25 USD. This tax rate is just a calculation example.
+
+HOW THE MATH WORKS
+Editing = number of videos × rate.
+Rush = editing × rush percent, rounded to the nearest cent (half a cent rounds up).
+Subtotal = editing + rounded rush + fixed add-ons.
+Tax = subtotal × the rate you enter, rounded to the nearest cent (half rounds up).
+Total = subtotal + rounded tax.
+Use a decimal point, not a comma. Supports 1–999 videos, 0–100% for each percentage and six one-time costs maximum. Set only a tax rate you have determined applies. The calculator doesn't determine rates, taxability or obligations.
+
+WHAT'S INCLUDED
+The single-file calculator and this guide. Index.html uses no account, backend, tracking, external assets or estimate history. Input stays on the device; exporting a PDF or printing creates your own copy. Reopening the file starts from the example. Your browser or printer may keep records of files you save or print. Reset example clears what you entered.
+
+The output is an estimate, not an invoice or a tax document. No payment links, customer database, FX conversion, tax advice or hosted service are included. Mobile browsers and file preview apps handle local HTML and PDF printing differently; a desktop browser is recommended for saving PDFs. For file-opening questions or a reproducible calculation issue, use the seller's marketplace support channel. Custom work and integrations are outside this download.

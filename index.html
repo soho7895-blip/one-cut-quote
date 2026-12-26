@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An offline video editing estimate calculator.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>One Cut Quote | Video Editing Estimate Calculator</title>
+<style>
+:root{color-scheme:light;--ink:#222421;--text:#515950;--muted:#53625a;--green:#15594b;--deep:#123b31;--light:#d7eedf;--paper:#f5f3ec;--panel:#fffdf8;--rule:#d8dcd3;--error:#9a2a22;--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+button,input,select{font:inherit}
+.wrapper{max-width:1180px;margin:auto;padding:0 clamp(18px,5vw,64px)}
+.mast{border-bottom:1px solid #c3c9bf}
+.mast .wrapper{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.12rem;font-weight:760;letter-spacing:-.035em}
+.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;color:white;background:var(--green);font-size:19px;letter-spacing:-.09em}
+.mast small{color:var(--muted);font-size:.8rem;text-align:right}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:22px;padding:36px 0 25px}
+.eyebrow{display:block;text-transform:uppercase;color:var(--green);font-weight:740;font-size:.72rem;letter-spacing:.17em}
+h1,h2,p,dl,dd{margin:0}
+h1{font:500 clamp(2.36rem,5.7vw,4.5rem)/1.04 var(--serif);letter-spacing:-.052em;margin:4px 0 9px}
+.intro p{max-width:580px;color:var(--text)}
+.intro-tag{align-self:end;flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid #c0d2c6;border-radius:999px;color:var(--green);padding:5px 10px;font-weight:700;font-size:.72rem;white-space:nowrap}
+.intro-tag::before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+.card{border:1px solid var(--rule);border-radius:16px;background:var(--panel);padding:clamp(17px,2.4vw,28px);min-width:0}
+.section-head{display:flex;align-items:baseline;gap:12px;justify-content:space-between}
+h2{font:600 1.44rem/1.3 var(--serif);letter-spacing:-.025em}
+.sub{color:var(--muted);font-size:.82rem;margin-top:5px}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;margin-top:14px}
+label{display:block;font-size:.81rem;font-weight:720}
+label span{font-weight:420;color:var(--muted)}
+input,select{min-width:0;width:100%;margin-top:4px;border:1px solid #aab7ac;border-radius:7px;background:#fffefc;color:var(--ink);min-height:44px;padding:8px 9px;font-variant-numeric:tabular-nums}
+input:focus-visible,select:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid #18745e;outline-offset:2px}
+input[aria-invalid="true"]{border:2px solid var(--error);padding:7px 8px}
+.field-err{display:block;color:var(--error);font-size:.75rem;font-weight:600;margin-top:3px}
+.field-err:empty{display:none}
+.block{border-top:1px solid var(--rule);margin-top:17px;padding-top:13px}
+.block h3{font-size:.91rem;margin:0}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button{cursor:pointer;min-height:44px;border-radius:7px;border:1px solid #aab7ac;background:transparent;color:var(--ink);padding:8px 12px;font-size:.81rem;font-weight:730}
+button:disabled{cursor:not-allowed;opacity:.56}
+button:not(:disabled):hover{background:#ecf2ea}
+button.primary{width:100%;background:var(--light);border-color:var(--light);color:#162d24;font-size:.93rem}
+button.primary:not(:disabled):hover{background:white}
+.preview button:focus-visible{outline-color:#f0deac}
+.preview{position:sticky;top:14px;background:var(--deep);color:#fff8eb;border:1px solid var(--deep)}
+.preview .eyebrow,.preview .sub,.preview dt,.preview .foot-hint{color:var(--light)}
+.preview h2{font-size:1.67rem}
+.preview dl{margin-top:15px}
+.line{display:flex;gap:14px;justify-content:space-between;align-items:baseline;margin:7px 0}
+.line dt{min-width:0;overflow-wrap:anywhere}
+.line dd{white-space:normal;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.total{border-top:1px solid #769186;padding-top:13px;margin-top:17px;margin-bottom:17px}
+.total output{font:500 clamp(1.86rem,3.6vw,3.1rem)/1.18 var(--serif);letter-spacing:-.043em;display:block;color:#e2f7df;overflow-wrap:anywhere}
+#currency-total{margin-left:auto}
+.foot-hint{margin-top:8px;font-size:.76rem}
+.badge{font-size:.69rem;font-weight:700;white-space:nowrap;color:var(--light);padding:3px 7px;border:1px solid #779789;border-radius:5px}
+.extra:not(:empty){margin-bottom:9px}
+.add-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) auto;align-items:start;gap:8px;margin-top:10px}
+.remove{margin-top:24px;padding:8px 9px;color:#773b31}
+summary{font-size:.89rem;font-weight:710;cursor:pointer;padding:6px 0}
+footer.wrapper{padding-top:17px;padding-bottom:28px;color:var(--muted);font-size:.76rem}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#print-sheet{display:none}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}.preview{position:static}.intro{padding-top:25px}.intro p{font-size:.92rem}.intro-tag{display:none}}
+@media(max-width:400px){.mast .wrapper{min-height:57px}.mast small{font-size:.69rem}.mark{width:28px;height:28px}.brand{font-size:1rem}.field-grid{gap:10px}.add-row{grid-template-columns:minmax(0,1fr) auto}.add-row label:first-child{grid-column:1 / -1}}
+@page{size:auto;margin:14mm 16mm}
+@media print{
+ :root{color-scheme:light}
+ body{margin:0;background:white;color:#1b231f;font:11pt/1.38 var(--sans)}
+ .mast,#main,footer,noscript{display:none!important}
+ #print-sheet{display:block;width:100%;max-width:180mm;margin:0 auto;overflow-wrap:anywhere}
+ .print-top{padding-bottom:12pt;border-bottom:2pt solid #224d40}
+ .print-code{font-weight:720;font-size:10pt;letter-spacing:.12em;margin:0 0 6pt}
+ .print-title{font:normal 37pt/1.1 var(--serif);margin:0}
+ .print-meta{margin:12pt 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5pt 16pt;font-size:10pt}
+ .print-meta:empty{display:none}
+ .print-meta div{display:flex;align-items:baseline;gap:5pt;min-width:0}
+ .print-meta span{flex:none;font-weight:700}
+ table{width:100%;border-collapse:collapse;margin:18pt 0 11pt;font-variant-numeric:tabular-nums}
+ th,td{padding:6pt 4pt;text-align:left;border-bottom:1px solid #cdd7d0;overflow-wrap:anywhere}
+ th:last-child,td:last-child{text-align:right;width:32%}
+ thead th{font-size:9pt;letter-spacing:.065em;text-transform:uppercase}
+ tr{break-inside:avoid}
+ .print-total{border-top:2pt solid #224d40;display:flex;justify-content:space-between;align-items:baseline;gap:10pt;padding:9pt 4pt;font-size:15pt;font-weight:700;break-inside:avoid}
+ .print-note{margin-top:6pt;font-size:9pt;color:#425651;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrapper"><div class="brand"><span class="mark" aria-hidden="true">//</span> One Cut Quote</div><small>Rate card &amp; estimate builder</small></div></header>
+<main id="main" class="wrapper">
+  <div class="intro">
+    <div><span class="eyebrow">For freelance video editors</span><h1>From edit brief to estimate.</h1><p>Set your rate, add a rush fee or extras, and print a breakdown your client can read.</p></div>
+    <span class="intro-tag">Works offline</span>
+  </div>
+  <div class="layout">
+    <section class="card" aria-labelledby="input-head">
+      <div class="section-head"><h2 id="input-head">Job details</h2><button id="reset" type="button">Reset example</button></div>
+      <p class="sub" id="amount-help">Replace the sample numbers. Use a decimal point for cents; no currency symbols or commas.</p>
+      <div class="field-grid">
+        <label for="quantity">Number of videos<input id="quantity" value="8" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="quantity-error"><small class="field-err" id="quantity-error"></small></label>
+        <label for="rate">Rate per video<input id="rate" value="50.00" inputmode="decimal" maxlength="11" autocomplete="off" aria-describedby="rate-error"><small class="field-err" id="rate-error"></small></label>
+        <label for="rush">Rush fee <span>(%)</span><input id="rush" value="25" inputmode="decimal" maxlength="7" autocomplete="off" aria-describedby="rush-error"><small class="field-err" id="rush-error"></small></label>
+        <label for="tax">Tax rate <span>(%, optional)</span><input id="tax" placeholder="0" inputmode="decimal" maxlength="7" autocomplete="off" aria-describedby="tax-error"><small class="field-err" id="tax-error"></small></label>
+        <label for="currency">Currency<select id="currency" autocomplete="off"><option value="USD">USD · US dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British pound</option><option value="CAD">CAD · Canadian dollar</option><option value="AUD">AUD · Australian dollar</option></select></label>
+      </div>
+      <p class="sub">Rush applies to editing only. Tax, if entered, applies to the subtotal. Currency changes the label, not the numbers.</p>
+      <div class="block">
+        <h3>Fixed add-ons <span class="sub">(optional)</span></h3>
+        <p class="sub">One-time costs such as captions or licensed music. Up to six.</p>
+        <div class="extra" id="extras"></div>
+        <div class="actions"><button id="add" type="button">+ Add a cost</button></div>
+      </div>
+      <details class="block" id="header-details">
+        <summary>Client-facing details (optional)</summary>
+        <div class="field-grid">
+          <label for="sender">From<input id="sender" maxlength="64" autocomplete="off" placeholder="Your name or studio"></label>
+          <label for="recipient">For<input id="recipient" maxlength="64" autocomplete="off" placeholder="Client or project"></label>
+          <label for="ref">Reference<input id="ref" maxlength="40" autocomplete="off" placeholder="Example: EDIT-001"></label>
+          <label for="date">Date<input id="date" maxlength="28" autocomplete="off" placeholder="Example: 17 Dec 2026"></label>
+        </div>
+      </details>
+    </section>
+    <section class="card preview" aria-labelledby="estimate-heading">
+      <div class="section-head"><span class="eyebrow">Client estimate</span><span id="currency-badge" class="badge">USD</span></div>
+      <h2 id="estimate-heading">Cost breakdown</h2>
+      <dl id="breakdown"></dl>
+      <div class="total"><span class="eyebrow">Estimated total</span><output id="total" for="quantity rate rush tax currency" aria-live="polite" aria-atomic="true">—</output></div>
+      <button id="print" class="primary" type="button" disabled>Print / Save as PDF</button>
+      <p class="foot-hint" id="estimate-note">Browser print dialog. Not an invoice or a tax document.</p>
+    </section>
+  </div>
+  <p class="visually-hidden" id="status" aria-live="polite"></p>
+</main>
+<footer class="wrapper">No account, tracking or estimate storage. If you need a copy, print or save one before closing.</footer>
+<noscript><p class="wrapper">Open this file in a browser with JavaScript enabled to calculate and print.</p></noscript>
+<section id="print-sheet" aria-label="Printable estimate">
+  <header class="print-top"><p class="print-code" id="print-code"></p><h1 class="print-title">Video editing estimate</h1><div class="print-meta" id="print-meta"></div></header>
+  <table><thead><tr><th scope="col">Work &amp; costs</th><th scope="col">Amount</th></tr></thead><tbody id="print-rows"></tbody></table>
+  <div class="print-total"><span>Estimated total</span><span id="print-total"></span></div>
+  <p class="print-note" id="print-note">Estimate only. Not an invoice or a tax document.</p>
+</section>
+<script>
+'use strict';
+/* One Cut Quote 1.0: whole cents and hundredths of a percent; no floating money arithmetic. */
+const cents = (raw, max, optional = false) => {
+  const s = raw.trim();
+  if (s === '') return optional ? 0 : null;
+  const m = /^(?:(\d+)(?:\.(\d{0,2}))?|\.(\d{1,2}))$/.exec(s);
+  if (!m) return null;
+  const value = Number(m[1] || '0') * 100 + Number((m[2] || m[3] || '').padEnd(2, '0'));
+  return Number.isSafeInteger(value) && value <= max ? value : null;
+};
+const count = raw => {
+  const s = raw.trim();
+  const n = Number(s);
+  return /^\d+$/.test(s) && Number.isInteger(n) && n >= 1 && n <= 999 ? n : null;
+};
+const percentage = (base, bps) => Math.floor((base * bps + 5000) / 10000);
+function compute(qty, rate, rushBps, extras, taxBps) {
+  const editing = qty * rate;
+  const rush = percentage(editing, rushBps);
+  const subtotal = editing + rush + extras.reduce((a,b)=>a+b, 0);
+  const tax = percentage(subtotal, taxBps);
+  return {editing,rush,subtotal,tax,total:subtotal+tax};
+}
+const el = id => document.getElementById(id);
+const tags = ['USD','EUR','GBP','CAD','AUD'];
+const formatter = Object.fromEntries(tags.map(code => [code,new Intl.NumberFormat('en-US',{ style:'currency', currency:code })]));
+const money = (n,code) => formatter[code].format(n / 100);
+const pct = n => (n / 100).toLocaleString('en-US',{maximumFractionDigits:2}) + '%';
+let rowID = 0;
+const $extras = el('extras');
+function item(tag, value){
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  return node;
+}
+function validate(id,error){
+  el(id).setAttribute('aria-invalid', error ? 'true' : 'false');
+  if(el(id+'-error')) el(id+'-error').textContent = error;
+}
+function addCost(){
+  if ($extras.children.length >= 6) return;
+  const prefix = 'cost-' + (++rowID);
+  const row = item('div');
+  row.className = 'add-row';
+  const name = item('input');
+  name.id = prefix+'-name'; name.maxLength = 40; name.placeholder = 'Example: Captions'; name.autocomplete='off';
+  const nameLabel = item('label','Cost name'); nameLabel.htmlFor=name.id;
+  nameLabel.appendChild(name);
+  const amount = item('input');
+  amount.id = prefix+'-amount'; amount.maxLength=11; amount.placeholder='0.00'; amount.inputMode='decimal'; amount.autocomplete='off';
+  const label = item('label','Amount'); label.htmlFor=amount.id;
+  const err = item('small');
+  err.id = amount.id + '-error'; err.className='field-err'; amount.setAttribute('aria-describedby',err.id);
+  label.append(amount,err);
+  const remove = item('button','Remove'); remove.type='button'; remove.className='remove'; remove.setAttribute('aria-label','Remove add-on ' + rowID);
+  remove.addEventListener('click', () => {
+    const next = row.nextElementSibling || row.previousElementSibling;
+    row.remove(); render();
+    (next ? next.querySelector('input') : el('add')).focus();
+  });
+  row.append(nameLabel,label,remove); $extras.appendChild(row);
+  render(); name.focus();
+}
+let isValid = false;
+function render(){
+  const q = count(el('quantity').value);
+  const r = cents(el('rate').value,9999999);
+  const rush = cents(el('rush').value,10000,true);
+  const tax = cents(el('tax').value,10000,true);
+  const chosen = el('currency').value;
+  const code = tags.includes(chosen) ? chosen : 'USD';
+  const fixed = [...$extras.children].map((row,i) => {
+    const [name,amount] = row.querySelectorAll('input');
+    const value = cents(amount.value,9999999,true);
+    validate(amount.id, value === null ? 'Enter an amount from 0 to 99999.99.' : '');
+    return {name:name.value.trim() || 'Add-on '+(i+1),value,hasValue:amount.value.trim()!==''};
+  });
+  validate('quantity', q === null ? 'Enter a whole number from 1 to 999.' : '');
+  validate('rate', r === null ? 'Enter an amount from 0 to 99999.99.' : '');
+  validate('rush', rush === null ? 'Enter a percent from 0 to 100.' : '');
+  validate('tax', tax === null ? 'Enter a percent from 0 to 100.' : '');
+  el('add').disabled=$extras.children.length>=6;
+  isValid = [q,r,rush,tax,...fixed.map(x=>x.value)].every(x=>x!==null);
+  el('print').disabled=!isValid;
+  el('currency-badge').textContent=code;
+  el('breakdown').replaceChildren();
+  el('print-rows').replaceChildren();
+  el('print-meta').replaceChildren();
+  el('print-code').textContent='ESTIMATE  /  '+code;
+  if (!isValid) {
+    el('total').textContent='—';
+    el('print-total').textContent='—';
+    el('estimate-note').textContent='Correct the highlighted values before printing.';
+    el('print-note').textContent='Estimate unavailable: correct the highlighted values in the calculator.';
+    return;
+  }
+  const active=fixed.filter(x=>x.hasValue);
+  const result=compute(q,r,rush,active.map(x=>x.value),tax);
+  const lines=[
+    ['Editing · '+q+' × '+money(r,code),result.editing],
+    ['Rush fee · '+pct(rush),result.rush],
+    ...active.map(x=>[x.name,x.value]),
+    ['Subtotal',result.subtotal],
+    ['Tax · '+pct(tax),result.tax],
+  ];
+  for(const [label,value] of lines){
+    const line=item('div'); line.className='line';
+    line.append(item('dt',label),item('dd',money(value,code)));
+    el('breakdown').append(line);
+    const tr=item('tr'); tr.append(item('td',label),item('td',money(value,code)));
+    el('print-rows').append(tr);
+  }
+  for(const [id,label] of [['sender','From'],['recipient','For'],['ref','Ref.'],['date','Date']]){
+    const val=el(id).value.trim();
+    if(val){
+      const meta=item('div');
+      meta.append(item('span',label+':'),item('strong',val));
+      el('print-meta').append(meta);
+    }
+  }
+  const total=money(result.total,code);
+  el('total').textContent=total;
+  el('print-total').textContent=total+' '+code;
+  el('estimate-note').textContent='Browser print dialog. Not an invoice or a tax document.';
+  el('print-note').textContent='Estimate only. Not an invoice or a tax document.';
+}
+el('add').addEventListener('click',addCost);
+el('main').addEventListener('input',render);
+el('main').addEventListener('change',render);
+el('reset').addEventListener('click',() => {
+  const hasChanges = el('quantity').value !== '8' || el('rate').value !== '50.00' || el('rush').value !== '25' ||
+    el('currency').value !== 'USD' || !!$extras.children.length ||
+    ['tax','sender','recipient','ref','date'].some(id=>el(id).value);
+  if (hasChanges && !window.confirm('Reset the example and clear this estimate?')) return;
+  for(const [id,value] of Object.entries({quantity:'8',rate:'50.00',rush:'25',tax:'',currency:'USD',sender:'',recipient:'',ref:'',date:''})) el(id).value=value;
+  $extras.replaceChildren(); rowID=0; el('header-details').open=false;
+  render(); el('status').textContent='Sample estimate restored.';
+});
+window.addEventListener('beforeprint',render);
+el('print').addEventListener('click',() => { render(); if(isValid) window.print(); });
+render();
+</script>
+</body>
+</html>
